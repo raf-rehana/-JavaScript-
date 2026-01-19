@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+</head>
+<body>
+    <form action="" id="regForm">
+        <label for="">Name:</label>
+        <input type="text" id="name"> <br><br>
+
+        <label for="" >Contact:</label>
+        <input type="text" name="" id="contact"><br><br>
+
+        <label for="">Remarks:</label>
+        <textarea name="" id="remarks", cols="20", rows="3"></textarea><br><br>
+
+        <label for="">Sex:</label>
+        <input type="radio" name="sex" value="Male">Male
+        <input type="radio" name="sex" value="Female">Female <br><br>
+
+        <label for="">Course:</label>
+        <input type="checkbox" name="" value="NT">NT
+        <input type="checkbox" name="" value="IAD">IAD
+        <input type="checkbox" name="" value="DD">DD
+        <input type="checkbox" name="" value="ESAD">ESAD <br><br>
+
+        <label for="">Location:</label>
+        <select name="" id="location">
+            <option value="">--Select Location--</option>
+            <option value="Dhanmondi">Dhanmondi</option>
+            <option value="Rampura">Rampura</option>
+            <option value="Mirpur">Mirpur</option>
+            <option value="Banani">Banani</option>
+        </select>
+        <br><br>
+        <button type="submit" id="submit">Submit</button>
+    </form>
+
+    <script>
+
+        function submitForm(event){
+            event.preventDefault()
+
+            let name = document.getElementById("name").value;
+            let contact = document.getElementById("contact").value;
+            let remarks = document.getElementById("remarks").value;
+
+            let sex = document.querySelector('input[name="sex"]:checked').value;
+            let course = document.querySelectorAll('input[type=checkbox]:checked');
+
+            let courseList = []
+            for(let i =1; i<course.length; i++){
+                courseList.push(course[i].value);
+            }
+
+            let location = document.getElementById("location").value;
+
+            let newWindow = window.open(" ", "_blank");
+            newWindow.document.writeln("<pre>" +name + "\n"+ contact + "\n"+ remarks 
+                + "\n"+ sex + "\n"+ courseList.join(" , ")+ "\n"+location + "</pre>")
+        }
+
+        document.getElementById("regForm").addEventListener("submit", submitForm);
+    </script>
+    
+</body>
+</html>
