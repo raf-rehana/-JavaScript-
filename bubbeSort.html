@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let numbers = [480, 40, 780, 45, 760, 320, 210, 423, 560, 630, 54, -5, -2];
+        let newArray= []
+
+        document.writeln("Original array: " + numbers + "<br>");
+
+        for(i=0; i<=numbers.length-1; i++){
+            for(j=0; j<numbers.length-i-1; j++){
+                if(numbers[j]>numbers[j+1]){
+                    let temp = numbers[j];
+                    numbers[j] = numbers[j+1];
+                    numbers[j+1] = temp;
+                }
+            }
+        }
+        document.writeln("New Array: " + numbers);
+    </script>
+</body>
+</html>
