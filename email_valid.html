@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email</title>
+</head>
+<body>
+    <label for="">Email:</label>
+    <span id ="errorEmail" ></span>
+
+    <script>
+        let email = prompt("enter ur email");
+
+        // let pattern = /^\S+@\S+\.\S+$/;
+        // let pattern =  /^\S+@\S+\.\S+$/;
+
+        let pattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/ ;
+
+        let errorE = document.getElementById("errorEmail");
+        if(pattern.test(email)){
+            errorE.innerHTML= "<span style ='color:green'> email is correct</span>";
+             }
+            else{
+            errorE.innerHTML= "<span style ='color:red'> email is wrong</span>";
+            }
+         
+        
+
+
+    </script>
+</body>
+</html>
