@@ -3,26 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Email</title>
+    <title>Email-Validation</title>
 </head>
 <body>
     <label for="">Email:</label>
     <span id ="errorEmail" ></span>
 
     <script>
-        let email = prompt("enter ur email");
+        let email = prompt("Enter your Email");
 
-        // let pattern = /^\S+@\S+\.\S+$/;
-        // let pattern =  /^\S+@\S+\.\S+$/;
-
-        let pattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/ ;
+         let pattern = /^\S+@\S+\.\S+$/;
 
         let errorE = document.getElementById("errorEmail");
         if(pattern.test(email)){
-            errorE.innerHTML= "<span style ='color:green'> email is correct</span>";
+            errorE.innerHTML= email + "<br>" + "<span style ='color:green'> Your Email is Correct</span>";
              }
             else{
-            errorE.innerHTML= "<span style ='color:red'> email is wrong</span>";
+            errorE.innerHTML= email + "<br>" + "<span style ='color:red'> Your Email is Wrong</span>";
             }
          
         
