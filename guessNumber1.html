@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Guess the Number Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .game {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: none;
+        }
+
+        button {
+            background: #22c55e;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #16a34a;
+        }
+
+        .reset {
+            background: #ef4444;
+            color: white;
+        }
+
+        .reset:hover {
+            background: #dc2626;
+        }
+    </style>
+</head>
+<body>
+
+<div class="game">
+    <h2>🎮 Guess the Number</h2>
+
+    <select id="level" onchange="setLevel()">
+        <option value="easy">Easy (0–9, 3 chances)</option>
+        <option value="medium">Medium (0–20, 4 chances)</option>
+        <option value="hard">Hard (0–50, 5 chances)</option>
+    </select>
+
+    <input type="number" id="guess" placeholder="Enter your guess">
+    <button onclick="checkGuess()">Submit</button>
+    <button class="reset" onclick="resetGame()">Reset</button>
+
+    <p id="message"></p>
+    <p id="attempts"></p>
+</div>
+
+<script>
+    let maxNumber = 9;
+    let chance = 5;
+    let actualNumber;
+    let attempt;
+
+    function setLevel() {
+        let level = document.getElementById("level").value;
+
+        if (level === "easy") {
+            maxNumber = 9;
+            chance = 3;
+        } else if (level === "medium") {
+            maxNumber = 20;
+            chance = 4;
+        } else {
+            maxNumber = 50;
+            chance = 5;
+        }
+        resetGame();
+    }
+
+    function resetGame() {
+        actualNumber = Math.floor(Math.random() * (maxNumber + 1));
+        attempt = 0;
+        document.getElementById("message").innerHTML = "";
+        document.getElementById("attempts").innerHTML = "";
+        document.getElementById("guess").value = "";
+    }
+
+    function checkGuess() {
+        let userInput = Number(document.getElementById("guess").value);
+        attempt++;
+
+        if (userInput === actualNumber) {
+            document.getElementById("message").innerHTML =
+                "🎉 You Win! Correct Number!";
+            document.getElementById("attempts").innerHTML =
+                "Attempts used: " + attempt;
+            return;
+        }
+
+        if (attempt < chance) {
+            if (userInput < actualNumber) {
+                document.getElementById("message").innerHTML =
+                    "📈 Too Low! Try again.";
+            } else {
+                document.getElementById("message").innerHTML =
+                    "📉 Too High! Try again.";
+            }
+            document.getElementById("attempts").innerHTML =
+                "Attempts left: " + (chance - attempt);
+        } else {
+            document.getElementById("message").innerHTML =
+                "❌ Game Over! Number was " + actualNumber;
+            document.getElementById("attempts").innerHTML =
+                "Attempts used: " + attempt;
+        }
+    }
+
+    setLevel();
+</script>
+
+</body>
+</html>

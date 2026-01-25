@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <form action="">
+      <label for="">Radius:</label>
+      <input type="number" id="radius" oninput="calculation()" /> <br />
+
+      <label for="">Area:</label>
+      <span id="area"></span><br />
+
+      <label for="">Perimeter:</label>
+      <span id="perimeter"></span>
+
+      <script>
+        function calculation() {
+          let radius = Number(document.getElementById("radius").value);
+
+          let area = Math.PI * radius ** 2;
+
+          let perimeter = 2 * Math.PI * radius;
+
+          document.getElementById("area").innerHTML = area.toFixed(2);
+          document.getElementById("perimeter").innerHTML = perimeter.toFixed(2);
+        }
+      </script>
+    </form>
+  </body>
+</html>

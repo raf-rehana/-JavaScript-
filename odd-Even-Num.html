@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <label for="number">Number</label>
+    <input type="text" name="" id="number" /> <br />
+    <br />
+
+    <button onclick="checkOddEven()">Check</button> <br />
+    <br />
+    <label for="result" id="result">No Result</label>
+
+    <script>
+      function checkOddEven() {
+        let number = document.getElementById("number").value;
+
+        let proceedNumber = Number.parseInt(number);
+
+        if (proceedNumber % 2 == 1) {
+          document.getElementById("result").innerHTML =
+            proceedNumber + " is a" + " <strong> ODD</strong>" + " Number";
+        } else {
+          document.getElementById("result").innerHTML =
+          proceedNumber + " is a" + " <strong> EVEN</strong>" + " Number";
+        }
+      }
+    </script>
+  </body>
+</html>
